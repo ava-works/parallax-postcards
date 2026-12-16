@@ -189,15 +189,15 @@ function paintProp(ctx, prop) {
 
 function paintFoundRing(ctx, diff, pulse) {
   ctx.save();
-  ctx.strokeStyle = "#c8432b";
-  ctx.lineWidth = 6;
+  ctx.strokeStyle = "#fff7ea";
+  ctx.lineWidth = 13;
   ctx.beginPath();
   ctx.arc(diff.x, diff.y, diff.radius * (pulse || 1), 0, Math.PI * 2);
   ctx.stroke();
-  ctx.strokeStyle = "#fff7ea";
-  ctx.lineWidth = 2;
+  ctx.strokeStyle = "#c8432b";
+  ctx.lineWidth = 8;
   ctx.beginPath();
-  ctx.arc(diff.x, diff.y, diff.radius * (pulse || 1) + 5, 0, Math.PI * 2);
+  ctx.arc(diff.x, diff.y, diff.radius * (pulse || 1), 0, Math.PI * 2);
   ctx.stroke();
   ctx.fillStyle = "#c8432b";
   ctx.beginPath();

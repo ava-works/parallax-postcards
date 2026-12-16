@@ -61,10 +61,11 @@ canvas {
 }
 canvas:focus { outline: 3px solid var(--gold); outline-offset: 2px; }
 #spine {
-  align-self: center; text-align: center; width: 54px; flex: 0 0 54px;
-  background: var(--ink); color: var(--paper); border-radius: 12px; padding: 12px 2px;
+  align-self: center; text-align: center; width: 76px; flex: 0 0 76px;
+  background: var(--accent); color: #fff7ea; border: 3px solid var(--ink);
+  border-radius: 14px; padding: 14px 2px; box-shadow: 0 4px 0 var(--ink);
 }
-#spine span { display: block; font-size: 27px; font-weight: bold; color: #ffd97a; }
+#spine span { display: block; font-size: 38px; font-weight: bold; color: #ffffff; line-height: 1; }
 #spine small { display: block; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px; }
 #message { text-align: center; font-size: 18px; font-style: italic; margin: 12px 0 10px; min-height: 24px; }
 #modes, #controls { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }

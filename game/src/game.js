@@ -124,8 +124,10 @@ function drawPanel(canvas, props, isAltered) {
   }
   paintBackdrop(ctx, state.card.realm, state.cardIndex + 1);
   for (const prop of props) paintProp(ctx, prop);
-  for (const diff of state.card.differences) {
-    if (diff.found) paintFoundRing(ctx, diff, 1);
+  if (!state.hideMarks) {
+    for (const diff of state.card.differences) {
+      if (diff.found) paintFoundRing(ctx, diff, 1);
+    }
   }
   if (state.hintDiff && Date.now() < state.hintUntil) {
     const phase = 1 - (state.hintUntil - Date.now()) / 2400;
@@ -172,7 +174,9 @@ function markAt(x, y, isAltered) {
   }
   if (best) {
     best.found = true;
-    state.streak += 1;
+    const viaHint = state.hintDiff === best;
+    if (viaHint) state.hintDiff = null;
+    else state.streak += 1;
     const multiplier = Math.min(5, 1 + Math.floor(state.streak / 3));
     const gained = 100 * multiplier;
     state.score += gained;
@@ -184,8 +188,9 @@ function markAt(x, y, isAltered) {
     }
   } else {
     state.misses += 1;
-    state.streak = 0;
-    const penalty = state.mode === "zen" ? 0 : state.mode === "marathon" ? 120 : 60;
+    const tier = Math.min(5, 1 + Math.floor(state.streak / 3));
+    state.streak = Math.max(0, (tier - 2) * 3);
+    const penalty = state.mode === "zen" ? 0 : state.mode === "marathon" ? 90 : 60;
     state.score = Math.max(0, state.score - penalty);
     state.missMarks.push({ x: probeX, y, altered: isAltered, at: Date.now() });
     missBuzz();
@@ -217,9 +222,11 @@ function useHint() {
   state.hintDiff = hiding[Math.floor(Math.random() * hiding.length)];
   state.hintUntil = Date.now() + 2400;
   state.hintsUsed += 1;
-  state.score = Math.max(0, state.score - 150);
+  const hintCost = state.mode === "zen" ? 0 : 150;
+  state.score = Math.max(0, state.score - hintCost);
   beep(880, 0.16, "sine");
-  setMessage("A gold dashed ring breathes around one hiding place. −150 points.");
+  setMessage("A gold dashed ring breathes around one hiding place." +
+    (hintCost ? " −150 points." : " Zen hints are free."));
   syncHud();
   draw();
 }
@@ -284,7 +291,14 @@ function togglePause() {
   draw();
 }
 
+document.addEventListener("keyup", (event) => {
+  if (event.key === "Shift" && state.hideMarks) { state.hideMarks = false; draw(); }
+});
 document.addEventListener("keydown", (event) => {
+  if (event.key === "Shift") {
+    if (!state.hideMarks) { state.hideMarks = true; draw(); }
+    return;
+  }
   const key = event.key.toLowerCase();
   const modeKeys = { 1: "voyage", 2: "sprint", 3: "zen", 4: "daily", 5: "mirror", 6: "marathon" };
   if (modeKeys[key]) { setMode(modeKeys[key]); return; }
@@ -329,7 +343,7 @@ function stageShot() {
   const shot = params.get("shot");
   if (!shot) return false;
   const plans = {
-    cover:  { card: 3,  mode: "voyage",   found: 6 },
+    cover:  { card: 27, mode: "voyage",   found: 10 },
     realm:  { card: 41, mode: "sprint",   found: 9 },
     mirror: { card: 68, mode: "mirror",   found: 5 },
     atlas:  { card: 88, mode: "marathon", found: 11 },
