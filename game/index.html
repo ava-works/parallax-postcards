@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parallax Postcards — 96 Scenes, 1,440 Differences, 6 Modes</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314635d'/%3E%3Ccircle cx='11' cy='16' r='6' fill='none' stroke='%23ffd97a' stroke-width='3'/%3E%3Ccircle cx='22' cy='16' r='6' fill='none' stroke='%23c8432b' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="masthead">
+    <div id="brand">
+      <h1>Parallax Postcards</h1>
+      <p id="tagline">96 scenes &middot; 1,440 differences &middot; 6 modes &middot; 12 realms</p>
+    </div>
+    <div id="proof-strip" aria-label="Game scale">
+      <span><strong>96</strong> postcards</span>
+      <span><strong>15</strong> differences each</span>
+      <span><strong>18</strong> trick kinds</span>
+      <span><strong>46</strong> painted shapes</span>
+    </div>
+  </header>
+
+  <section id="hud" aria-label="Round status">
+    <div class="hud-cell"><label>Postcard</label><strong id="hud-scene">1 / 96</strong></div>
+    <div class="hud-cell"><label>Realm</label><strong id="hud-realm">Lantern Harbor</strong></div>
+    <div class="hud-cell big"><label>Still hiding</label><strong id="hud-left">15 left</strong></div>
+    <div class="hud-cell"><label>Found</label><strong id="hud-found">0 / 15</strong></div>
+    <div class="hud-cell"><label>Clock</label><strong id="hud-clock">0:00</strong></div>
+    <div class="hud-cell"><label>Score</label><strong id="hud-score">0</strong></div>
+    <div class="hud-cell"><label>Streak</label><strong id="hud-streak">x1</strong></div>
+    <div class="hud-cell"><label>Misses</label><strong id="hud-miss">0</strong></div>
+  </section>
+
+  <section id="stage">
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag">ORIGINAL</span><span id="caption-left">Lantern Harbor No. 1</span></figcaption>
+      <canvas id="panel-left" width="560" height="420" tabindex="0" aria-label="Original postcard. Click a difference, or move the crosshair with arrow keys and press Enter."></canvas>
+    </figure>
+    <div id="spine" aria-hidden="true"><span id="spine-found">0</span><small>found</small><span id="spine-left">15</span><small>left</small></div>
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag altered">ALTERED</span><span id="caption-right">15 changes hide here</span></figcaption>
+      <canvas id="panel-right" width="560" height="420" tabindex="0" aria-label="Altered postcard. Click a difference, or move the crosshair with arrow keys and press Enter."></canvas>
+    </figure>
+  </section>
+
+  <p id="message" role="status">Two postcards, fifteen quiet lies. Click either picture where they disagree.</p>
+
+  <nav id="modes" aria-label="Game modes">
+    <button data-mode="voyage" class="mode active">1 Voyage</button>
+    <button data-mode="sprint" class="mode">2 Sprint 120s</button>
+    <button data-mode="zen" class="mode">3 Zen</button>
+    <button data-mode="daily" class="mode">4 Daily Postcard</button>
+    <button data-mode="mirror" class="mode">5 Mirror Twin</button>
+    <button data-mode="marathon" class="mode">6 Marathon</button>
+  </nav>
+
+  <section id="controls">
+    <button id="btn-hint">Hint (H) &minus;150</button>
+    <button id="btn-prev">&larr; Prev card</button>
+    <button id="btn-next">Next card &rarr;</button>
+    <button id="btn-shuffle">Shuffle realm</button>
+    <button id="btn-pause">Pause (Space)</button>
+    <button id="btn-sound">Sound on</button>
+    <span id="keys">Arrows + Enter mark &middot; H hint &middot; N next &middot; 1&ndash;6 modes</span>
+  </section>
+
+  <section id="atlas" aria-label="All 96 postcards">
+    <div id="atlas-head"><strong>Postcard atlas</strong><span id="atlas-note">12 realms &times; 8 cards &mdash; gold rings are cleared</span></div>
+    <div id="atlas-grid"></div>
+  </section>
+</main>
+<script src="src/realms.js"></script>
+<script src="src/scene-forge.js"></script>
+<script src="src/painters.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
